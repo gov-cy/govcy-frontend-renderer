@@ -87,3 +87,7 @@ function getAllEventListeners(element) {
   return events;
 }
 ```
+
+## Other
+
+ if a future `npm install` once again creates an extraneous root-level `chokidar`, the large generated section may return after rebuilding. In that case, run `npm prune` before rebuilding, but with the cleaned lockfile and `npm ci`, this should not normally be necessary.

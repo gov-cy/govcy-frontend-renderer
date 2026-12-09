@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v1.30.8] - 2026-12-09
+### Security
+- Updated the development-only dependency tree to resolve the vulnerable `glob` version used by `mocha`; `npm audit` now reports no vulnerabilities.
+
+### Changed
+- Updated the runtime dependency `markdown-it-attrs` and regenerated the distribution bundles. **Impact:** npm package consumers may be affected by changes to Markdown attribute parsing.
+- Refreshed development and build dependencies.
+
 ## [v1.30.7] - 2026-11-02
 ### Security
 - Updated the development-only dependency tree, including `puppeteer`, `glob` and `minimatch`; added npm overrides for `glob` and `minimatch`.
