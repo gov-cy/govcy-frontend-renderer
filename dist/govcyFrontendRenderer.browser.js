@@ -11,7 +11,7 @@ var GovcyFrontendRendererBrowser = (function () {
 
 	/*! Browser bundle of nunjucks 3.2.4  */
 
-	(function (module, exports$1) {
+	(function (module, exports) {
 		(function webpackUniversalModuleDefinition(root, factory) {
 			module.exports = factory();
 		})(typeof self !== 'undefined' ? self : commonjsGlobal, function() {
@@ -51,9 +51,9 @@ var GovcyFrontendRendererBrowser = (function () {
 		/******/ 	__webpack_require__.c = installedModules;
 		/******/
 		/******/ 	// define getter function for harmony exports
-		/******/ 	__webpack_require__.d = function(exports$1, name, getter) {
-		/******/ 		if(!__webpack_require__.o(exports$1, name)) {
-		/******/ 			Object.defineProperty(exports$1, name, {
+		/******/ 	__webpack_require__.d = function(exports, name, getter) {
+		/******/ 		if(!__webpack_require__.o(exports, name)) {
+		/******/ 			Object.defineProperty(exports, name, {
 		/******/ 				configurable: false,
 		/******/ 				enumerable: true,
 		/******/ 				get: getter
@@ -82,7 +82,7 @@ var GovcyFrontendRendererBrowser = (function () {
 		/************************************************************************/
 		/******/ ([
 		/* 0 */
-		/***/ (function(module, exports$1, __webpack_require__) {
+		/***/ (function(module, exports, __webpack_require__) {
 
 
 		var ArrayProto = Array.prototype;
@@ -96,18 +96,18 @@ var GovcyFrontendRendererBrowser = (function () {
 		  '\\': '&#92;'
 		};
 		var escapeRegex = /[&"'<>\\]/g;
-		var exports$1 = module.exports = {};
+		var exports = module.exports = {};
 		function hasOwnProp(obj, k) {
 		  return ObjProto.hasOwnProperty.call(obj, k);
 		}
-		exports$1.hasOwnProp = hasOwnProp;
+		exports.hasOwnProp = hasOwnProp;
 		function lookupEscape(ch) {
 		  return escapeMap[ch];
 		}
 		function _prettifyError(path, withInternals, err) {
 		  if (!err.Update) {
 		    // not one of ours, cast it
-		    err = new exports$1.TemplateError(err);
+		    err = new exports.TemplateError(err);
 		  }
 		  err.Update(path);
 
@@ -119,7 +119,7 @@ var GovcyFrontendRendererBrowser = (function () {
 		  }
 		  return err;
 		}
-		exports$1._prettifyError = _prettifyError;
+		exports._prettifyError = _prettifyError;
 		function TemplateError(message, lineno, colno) {
 		  var err;
 		  var cause;
@@ -203,27 +203,27 @@ var GovcyFrontendRendererBrowser = (function () {
 		    }
 		  });
 		}
-		exports$1.TemplateError = TemplateError;
+		exports.TemplateError = TemplateError;
 		function escape(val) {
 		  return val.replace(escapeRegex, lookupEscape);
 		}
-		exports$1.escape = escape;
+		exports.escape = escape;
 		function isFunction(obj) {
 		  return ObjProto.toString.call(obj) === '[object Function]';
 		}
-		exports$1.isFunction = isFunction;
+		exports.isFunction = isFunction;
 		function isArray(obj) {
 		  return ObjProto.toString.call(obj) === '[object Array]';
 		}
-		exports$1.isArray = isArray;
+		exports.isArray = isArray;
 		function isString(obj) {
 		  return ObjProto.toString.call(obj) === '[object String]';
 		}
-		exports$1.isString = isString;
+		exports.isString = isString;
 		function isObject(obj) {
 		  return ObjProto.toString.call(obj) === '[object Object]';
 		}
-		exports$1.isObject = isObject;
+		exports.isObject = isObject;
 
 		/**
 		 * @param {string|number} attr
@@ -262,7 +262,7 @@ var GovcyFrontendRendererBrowser = (function () {
 		    return _item;
 		  };
 		}
-		exports$1.getAttrGetter = getAttrGetter;
+		exports.getAttrGetter = getAttrGetter;
 		function groupBy(obj, val, throwOnUndefined) {
 		  var result = {};
 		  var iterator = isFunction(val) ? val : getAttrGetter(val);
@@ -276,11 +276,11 @@ var GovcyFrontendRendererBrowser = (function () {
 		  }
 		  return result;
 		}
-		exports$1.groupBy = groupBy;
+		exports.groupBy = groupBy;
 		function toArray(obj) {
 		  return Array.prototype.slice.call(obj);
 		}
-		exports$1.toArray = toArray;
+		exports.toArray = toArray;
 		function without(array) {
 		  var result = [];
 		  if (!array) {
@@ -296,7 +296,7 @@ var GovcyFrontendRendererBrowser = (function () {
 		  }
 		  return result;
 		}
-		exports$1.without = without;
+		exports.without = without;
 		function repeat(char_, n) {
 		  var str = '';
 		  for (var i = 0; i < n; i++) {
@@ -304,7 +304,7 @@ var GovcyFrontendRendererBrowser = (function () {
 		  }
 		  return str;
 		}
-		exports$1.repeat = repeat;
+		exports.repeat = repeat;
 		function each(obj, func, context) {
 		  if (obj == null) {
 		    return;
@@ -317,7 +317,7 @@ var GovcyFrontendRendererBrowser = (function () {
 		    }
 		  }
 		}
-		exports$1.each = each;
+		exports.each = each;
 		function map(obj, func) {
 		  var results = [];
 		  if (obj == null) {
@@ -334,7 +334,7 @@ var GovcyFrontendRendererBrowser = (function () {
 		  }
 		  return results;
 		}
-		exports$1.map = map;
+		exports.map = map;
 		function asyncIter(arr, iter, cb) {
 		  var i = -1;
 		  function next() {
@@ -347,7 +347,7 @@ var GovcyFrontendRendererBrowser = (function () {
 		  }
 		  next();
 		}
-		exports$1.asyncIter = asyncIter;
+		exports.asyncIter = asyncIter;
 		function asyncFor(obj, iter, cb) {
 		  var keys = keys_(obj || {});
 		  var len = keys.length;
@@ -363,11 +363,11 @@ var GovcyFrontendRendererBrowser = (function () {
 		  }
 		  next();
 		}
-		exports$1.asyncFor = asyncFor;
+		exports.asyncFor = asyncFor;
 		function indexOf(arr, searchElement, fromIndex) {
 		  return Array.prototype.indexOf.call(arr || [], searchElement, fromIndex);
 		}
-		exports$1.indexOf = indexOf;
+		exports.indexOf = indexOf;
 		function keys_(obj) {
 		  /* eslint-disable no-restricted-syntax */
 		  var arr = [];
@@ -378,19 +378,19 @@ var GovcyFrontendRendererBrowser = (function () {
 		  }
 		  return arr;
 		}
-		exports$1.keys = keys_;
+		exports.keys = keys_;
 		function _entries(obj) {
 		  return keys_(obj).map(function (k) {
 		    return [k, obj[k]];
 		  });
 		}
-		exports$1._entries = _entries;
+		exports._entries = _entries;
 		function _values(obj) {
 		  return keys_(obj).map(function (k) {
 		    return obj[k];
 		  });
 		}
-		exports$1._values = _values;
+		exports._values = _values;
 		function extend(obj1, obj2) {
 		  obj1 = obj1 || {};
 		  keys_(obj2).forEach(function (k) {
@@ -398,7 +398,7 @@ var GovcyFrontendRendererBrowser = (function () {
 		  });
 		  return obj1;
 		}
-		exports$1._assign = exports$1.extend = extend;
+		exports._assign = exports.extend = extend;
 		function inOperator(key, val) {
 		  if (isArray(val) || isString(val)) {
 		    return val.indexOf(key) !== -1;
@@ -407,18 +407,18 @@ var GovcyFrontendRendererBrowser = (function () {
 		  }
 		  throw new Error('Cannot use "in" operator to search for "' + key + '" in unexpected types.');
 		}
-		exports$1.inOperator = inOperator;
+		exports.inOperator = inOperator;
 
 		/***/ }),
 		/* 1 */
-		/***/ (function(module, exports$1, __webpack_require__) {
+		/***/ (function(module, exports, __webpack_require__) {
 
 
 		// A simple class system, more documentation to come
 		function _defineProperties(target, props) { for (var i = 0; i < props.length; i++) { var descriptor = props[i]; descriptor.enumerable = descriptor.enumerable || false; descriptor.configurable = true; if ("value" in descriptor) descriptor.writable = true; Object.defineProperty(target, _toPropertyKey(descriptor.key), descriptor); } }
 		function _createClass(Constructor, protoProps, staticProps) { if (protoProps) _defineProperties(Constructor.prototype, protoProps); Object.defineProperty(Constructor, "prototype", { writable: false }); return Constructor; }
 		function _toPropertyKey(arg) { var key = _toPrimitive(arg, "string"); return typeof key === "symbol" ? key : String(key); }
-		function _toPrimitive(input, hint) { if (typeof input !== "object" || input === null) return input; var prim = input[Symbol.toPrimitive]; if (prim !== undefined) { var res = prim.call(input, hint); if (typeof res !== "object") return res; throw new TypeError("@@toPrimitive must return a primitive value."); } return (String )(input); }
+		function _toPrimitive(input, hint) { if (typeof input !== "object" || input === null) return input; var prim = input[Symbol.toPrimitive]; if (prim !== undefined) { var res = prim.call(input, hint); if (typeof res !== "object") return res; throw new TypeError("@@toPrimitive must return a primitive value."); } return (hint === "string" ? String : Number)(input); }
 		function _inheritsLoose(subClass, superClass) { subClass.prototype = Object.create(superClass.prototype); subClass.prototype.constructor = subClass; _setPrototypeOf(subClass, superClass); }
 		function _setPrototypeOf(o, p) { _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function _setPrototypeOf(o, p) { o.__proto__ = p; return o; }; return _setPrototypeOf(o, p); }
 		var EventEmitter = __webpack_require__(16);
@@ -515,7 +515,7 @@ var GovcyFrontendRendererBrowser = (function () {
 
 		/***/ }),
 		/* 2 */
-		/***/ (function(module, exports$1, __webpack_require__) {
+		/***/ (function(module, exports, __webpack_require__) {
 
 
 		var lib = __webpack_require__(0);
@@ -852,13 +852,13 @@ var GovcyFrontendRendererBrowser = (function () {
 
 		/***/ }),
 		/* 3 */
-		/***/ (function(module, exports$1, __webpack_require__) {
+		/***/ (function(module, exports, __webpack_require__) {
 
 
 		function _defineProperties(target, props) { for (var i = 0; i < props.length; i++) { var descriptor = props[i]; descriptor.enumerable = descriptor.enumerable || false; descriptor.configurable = true; if ("value" in descriptor) descriptor.writable = true; Object.defineProperty(target, _toPropertyKey(descriptor.key), descriptor); } }
 		function _createClass(Constructor, protoProps, staticProps) { if (protoProps) _defineProperties(Constructor.prototype, protoProps); Object.defineProperty(Constructor, "prototype", { writable: false }); return Constructor; }
 		function _toPropertyKey(arg) { var key = _toPrimitive(arg, "string"); return typeof key === "symbol" ? key : String(key); }
-		function _toPrimitive(input, hint) { if (typeof input !== "object" || input === null) return input; var prim = input[Symbol.toPrimitive]; if (prim !== undefined) { var res = prim.call(input, hint); if (typeof res !== "object") return res; throw new TypeError("@@toPrimitive must return a primitive value."); } return (String )(input); }
+		function _toPrimitive(input, hint) { if (typeof input !== "object" || input === null) return input; var prim = input[Symbol.toPrimitive]; if (prim !== undefined) { var res = prim.call(input, hint); if (typeof res !== "object") return res; throw new TypeError("@@toPrimitive must return a primitive value."); } return (hint === "string" ? String : Number)(input); }
 		function _inheritsLoose(subClass, superClass) { subClass.prototype = Object.create(superClass.prototype); subClass.prototype.constructor = subClass; _setPrototypeOf(subClass, superClass); }
 		function _setPrototypeOf(o, p) { _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function _setPrototypeOf(o, p) { o.__proto__ = p; return o; }; return _setPrototypeOf(o, p); }
 		var _require = __webpack_require__(1),
@@ -1206,13 +1206,13 @@ var GovcyFrontendRendererBrowser = (function () {
 
 		/***/ }),
 		/* 4 */
-		/***/ (function(module, exports$1) {
+		/***/ (function(module, exports) {
 
 
 
 		/***/ }),
 		/* 5 */
-		/***/ (function(module, exports$1, __webpack_require__) {
+		/***/ (function(module, exports, __webpack_require__) {
 
 
 		function _inheritsLoose(subClass, superClass) { subClass.prototype = Object.create(superClass.prototype); subClass.prototype.constructor = subClass; _setPrototypeOf(subClass, superClass); }
@@ -2243,7 +2243,7 @@ var GovcyFrontendRendererBrowser = (function () {
 
 		/***/ }),
 		/* 6 */
-		/***/ (function(module, exports$1, __webpack_require__) {
+		/***/ (function(module, exports, __webpack_require__) {
 
 
 		function _inheritsLoose(subClass, superClass) { subClass.prototype = Object.create(superClass.prototype); subClass.prototype.constructor = subClass; _setPrototypeOf(subClass, superClass); }
@@ -2268,7 +2268,7 @@ var GovcyFrontendRendererBrowser = (function () {
 
 		/***/ }),
 		/* 7 */
-		/***/ (function(module, exports$1, __webpack_require__) {
+		/***/ (function(module, exports, __webpack_require__) {
 
 
 		function _inheritsLoose(subClass, superClass) { subClass.prototype = Object.create(superClass.prototype); subClass.prototype.constructor = subClass; _setPrototypeOf(subClass, superClass); }
@@ -2820,7 +2820,7 @@ var GovcyFrontendRendererBrowser = (function () {
 
 		/***/ }),
 		/* 8 */
-		/***/ (function(module, exports$1, __webpack_require__) {
+		/***/ (function(module, exports, __webpack_require__) {
 
 
 		function _inheritsLoose(subClass, superClass) { subClass.prototype = Object.create(superClass.prototype); subClass.prototype.constructor = subClass; _setPrototypeOf(subClass, superClass); }
@@ -3852,7 +3852,7 @@ var GovcyFrontendRendererBrowser = (function () {
 
 		/***/ }),
 		/* 9 */
-		/***/ (function(module, exports$1, __webpack_require__) {
+		/***/ (function(module, exports, __webpack_require__) {
 
 
 		var lib = __webpack_require__(0);
@@ -4330,7 +4330,7 @@ var GovcyFrontendRendererBrowser = (function () {
 
 		/***/ }),
 		/* 10 */
-		/***/ (function(module, exports$1, __webpack_require__) {
+		/***/ (function(module, exports, __webpack_require__) {
 
 
 		function _inheritsLoose(subClass, superClass) { subClass.prototype = Object.create(superClass.prototype); subClass.prototype.constructor = subClass; _setPrototypeOf(subClass, superClass); }
@@ -4428,7 +4428,7 @@ var GovcyFrontendRendererBrowser = (function () {
 
 		/***/ }),
 		/* 11 */
-		/***/ (function(module, exports$1, __webpack_require__) {
+		/***/ (function(module, exports, __webpack_require__) {
 
 
 		var lib = __webpack_require__(0);
@@ -4514,7 +4514,7 @@ var GovcyFrontendRendererBrowser = (function () {
 
 		/***/ }),
 		/* 12 */
-		/***/ (function(module, exports$1, __webpack_require__) {
+		/***/ (function(module, exports, __webpack_require__) {
 
 
 		// rawAsap provides everything we need except exception management.
@@ -4585,7 +4585,7 @@ var GovcyFrontendRendererBrowser = (function () {
 
 		/***/ }),
 		/* 13 */
-		/***/ (function(module, exports$1, __webpack_require__) {
+		/***/ (function(module, exports, __webpack_require__) {
 		/* WEBPACK VAR INJECTION */(function(global) {
 
 		// Use the fastest means possible to execute a task in its own turn, with
@@ -4805,11 +4805,11 @@ var GovcyFrontendRendererBrowser = (function () {
 		// back into ASAP proper.
 		// https://github.com/tildeio/rsvp.js/blob/cddf7232546a9cf858524b75cde6f9edf72620a7/lib/rsvp/asap.js
 
-		/* WEBPACK VAR INJECTION */}.call(exports$1, __webpack_require__(14)));
+		/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(14)));
 
 		/***/ }),
 		/* 14 */
-		/***/ (function(module, exports$1) {
+		/***/ (function(module, exports) {
 
 		var g;
 
@@ -4836,7 +4836,7 @@ var GovcyFrontendRendererBrowser = (function () {
 
 		/***/ }),
 		/* 15 */
-		/***/ (function(module, exports$1, __webpack_require__) {
+		/***/ (function(module, exports, __webpack_require__) {
 
 		var __WEBPACK_AMD_DEFINE_ARRAY__, __WEBPACK_AMD_DEFINE_RESULT__;// MIT license (by Elan Shanker).
 		(function(globals) {
@@ -4913,7 +4913,7 @@ var GovcyFrontendRendererBrowser = (function () {
 		  {
 		    !(__WEBPACK_AMD_DEFINE_ARRAY__ = [], __WEBPACK_AMD_DEFINE_RESULT__ = (function () {
 		      return waterfall;
-		    }).apply(exports$1, __WEBPACK_AMD_DEFINE_ARRAY__),
+		    }).apply(exports, __WEBPACK_AMD_DEFINE_ARRAY__),
 						__WEBPACK_AMD_DEFINE_RESULT__ !== undefined && (module.exports = __WEBPACK_AMD_DEFINE_RESULT__)); // RequireJS
 		  }
 		})();
@@ -4921,7 +4921,7 @@ var GovcyFrontendRendererBrowser = (function () {
 
 		/***/ }),
 		/* 16 */
-		/***/ (function(module, exports$1, __webpack_require__) {
+		/***/ (function(module, exports, __webpack_require__) {
 		// Copyright Joyent, Inc. and other Node contributors.
 		//
 		// Permission is hereby granted, free of charge, to any person obtaining a
@@ -5422,7 +5422,7 @@ var GovcyFrontendRendererBrowser = (function () {
 
 		/***/ }),
 		/* 17 */
-		/***/ (function(module, exports$1, __webpack_require__) {
+		/***/ (function(module, exports, __webpack_require__) {
 
 
 		var nodes = __webpack_require__(3);
@@ -5592,19 +5592,19 @@ var GovcyFrontendRendererBrowser = (function () {
 
 		/***/ }),
 		/* 18 */
-		/***/ (function(module, exports$1, __webpack_require__) {
+		/***/ (function(module, exports, __webpack_require__) {
 
 
 		var lib = __webpack_require__(0);
 		var r = __webpack_require__(2);
-		var exports$1 = module.exports = {};
+		var exports = module.exports = {};
 		function normalize(value, defaultValue) {
 		  if (value === null || value === undefined || value === false) {
 		    return defaultValue;
 		  }
 		  return value;
 		}
-		exports$1.abs = Math.abs;
+		exports.abs = Math.abs;
 		function isNaN(num) {
 		  return num !== num; // eslint-disable-line no-self-compare
 		}
@@ -5630,13 +5630,13 @@ var GovcyFrontendRendererBrowser = (function () {
 		  }
 		  return res;
 		}
-		exports$1.batch = batch;
+		exports.batch = batch;
 		function capitalize(str) {
 		  str = normalize(str, '');
 		  var ret = str.toLowerCase();
 		  return r.copySafeness(str, ret.charAt(0).toUpperCase() + ret.slice(1));
 		}
-		exports$1.capitalize = capitalize;
+		exports.capitalize = capitalize;
 		function center(str, width) {
 		  str = normalize(str, '');
 		  width = width || 80;
@@ -5648,7 +5648,7 @@ var GovcyFrontendRendererBrowser = (function () {
 		  var post = lib.repeat(' ', spaces / 2);
 		  return r.copySafeness(str, pre + str + post);
 		}
-		exports$1.center = center;
+		exports.center = center;
 		function default_(val, def, bool) {
 		  if (bool) {
 		    return val || def;
@@ -5658,7 +5658,7 @@ var GovcyFrontendRendererBrowser = (function () {
 		}
 
 		// TODO: it is confusing to export something called 'default'
-		exports$1['default'] = default_; // eslint-disable-line dot-notation
+		exports['default'] = default_; // eslint-disable-line dot-notation
 
 		function dictsort(val, caseSensitive, by) {
 		  if (!lib.isObject(val)) {
@@ -5694,11 +5694,11 @@ var GovcyFrontendRendererBrowser = (function () {
 
 		  return array;
 		}
-		exports$1.dictsort = dictsort;
+		exports.dictsort = dictsort;
 		function dump(obj, spaces) {
 		  return JSON.stringify(obj, null, spaces);
 		}
-		exports$1.dump = dump;
+		exports.dump = dump;
 		function escape(str) {
 		  if (str instanceof r.SafeString) {
 		    return str;
@@ -5706,7 +5706,7 @@ var GovcyFrontendRendererBrowser = (function () {
 		  str = str === null || str === undefined ? '' : str;
 		  return r.markSafe(lib.escape(str.toString()));
 		}
-		exports$1.escape = escape;
+		exports.escape = escape;
 		function safe(str) {
 		  if (str instanceof r.SafeString) {
 		    return str;
@@ -5714,20 +5714,20 @@ var GovcyFrontendRendererBrowser = (function () {
 		  str = str === null || str === undefined ? '' : str;
 		  return r.markSafe(str.toString());
 		}
-		exports$1.safe = safe;
+		exports.safe = safe;
 		function first(arr) {
 		  return arr[0];
 		}
-		exports$1.first = first;
+		exports.first = first;
 		function forceescape(str) {
 		  str = str === null || str === undefined ? '' : str;
 		  return r.markSafe(lib.escape(str.toString()));
 		}
-		exports$1.forceescape = forceescape;
+		exports.forceescape = forceescape;
 		function groupby(arr, attr) {
 		  return lib.groupBy(arr, attr, this.env.opts.throwOnUndefined);
 		}
-		exports$1.groupby = groupby;
+		exports.groupby = groupby;
 		function indent(str, width, indentfirst) {
 		  str = normalize(str, '');
 		  if (str === '') {
@@ -5742,7 +5742,7 @@ var GovcyFrontendRendererBrowser = (function () {
 		  }).join('\n');
 		  return r.copySafeness(str, res);
 		}
-		exports$1.indent = indent;
+		exports.indent = indent;
 		function join(arr, del, attr) {
 		  del = del || '';
 		  if (attr) {
@@ -5752,11 +5752,11 @@ var GovcyFrontendRendererBrowser = (function () {
 		  }
 		  return arr.join(del);
 		}
-		exports$1.join = join;
+		exports.join = join;
 		function last(arr) {
 		  return arr[arr.length - 1];
 		}
-		exports$1.last = last;
+		exports.last = last;
 		function lengthFilter(val) {
 		  var value = normalize(val, '');
 		  if (value !== undefined) {
@@ -5772,7 +5772,7 @@ var GovcyFrontendRendererBrowser = (function () {
 		  }
 		  return 0;
 		}
-		exports$1.length = lengthFilter;
+		exports.length = lengthFilter;
 		function list(val) {
 		  if (lib.isString(val)) {
 		    return val.split('');
@@ -5791,23 +5791,23 @@ var GovcyFrontendRendererBrowser = (function () {
 		    throw new lib.TemplateError('list filter: type not iterable');
 		  }
 		}
-		exports$1.list = list;
+		exports.list = list;
 		function lower(str) {
 		  str = normalize(str, '');
 		  return str.toLowerCase();
 		}
-		exports$1.lower = lower;
+		exports.lower = lower;
 		function nl2br(str) {
 		  if (str === null || str === undefined) {
 		    return '';
 		  }
 		  return r.copySafeness(str, str.replace(/\r\n|\n/g, '<br />\n'));
 		}
-		exports$1.nl2br = nl2br;
+		exports.nl2br = nl2br;
 		function random(arr) {
 		  return arr[Math.floor(Math.random() * arr.length)];
 		}
-		exports$1.random = random;
+		exports.random = random;
 
 		/**
 		 * Construct select or reject filter
@@ -5828,20 +5828,20 @@ var GovcyFrontendRendererBrowser = (function () {
 		  }
 		  return filter;
 		}
-		exports$1.reject = getSelectOrReject(false);
+		exports.reject = getSelectOrReject(false);
 		function rejectattr(arr, attr) {
 		  return arr.filter(function (item) {
 		    return !item[attr];
 		  });
 		}
-		exports$1.rejectattr = rejectattr;
-		exports$1.select = getSelectOrReject(true);
+		exports.rejectattr = rejectattr;
+		exports.select = getSelectOrReject(true);
 		function selectattr(arr, attr) {
 		  return arr.filter(function (item) {
 		    return !!item[attr];
 		  });
 		}
-		exports$1.selectattr = selectattr;
+		exports.selectattr = selectattr;
 		function replace(str, old, new_, maxCount) {
 		  var originalStr = str;
 		  if (old instanceof RegExp) {
@@ -5905,7 +5905,7 @@ var GovcyFrontendRendererBrowser = (function () {
 		  }
 		  return r.copySafeness(originalStr, res);
 		}
-		exports$1.replace = replace;
+		exports.replace = replace;
 		function reverse(val) {
 		  var arr;
 		  if (lib.isString(val)) {
@@ -5922,7 +5922,7 @@ var GovcyFrontendRendererBrowser = (function () {
 		  }
 		  return arr;
 		}
-		exports$1.reverse = reverse;
+		exports.reverse = reverse;
 		function round(val, precision, method) {
 		  precision = precision || 0;
 		  var factor = Math.pow(10, precision);
@@ -5936,7 +5936,7 @@ var GovcyFrontendRendererBrowser = (function () {
 		  }
 		  return rounder(val * factor) / factor;
 		}
-		exports$1.round = round;
+		exports.round = round;
 		function slice(arr, slices, fillWith) {
 		  var sliceLength = Math.floor(arr.length / slices);
 		  var extra = arr.length % slices;
@@ -5956,7 +5956,7 @@ var GovcyFrontendRendererBrowser = (function () {
 		  }
 		  return res;
 		}
-		exports$1.slice = slice;
+		exports.slice = slice;
 		function sum(arr, attr, start) {
 		  if (start === void 0) {
 		    start = 0;
@@ -5970,8 +5970,8 @@ var GovcyFrontendRendererBrowser = (function () {
 		    return a + b;
 		  }, 0);
 		}
-		exports$1.sum = sum;
-		exports$1.sort = r.makeMacro(['value', 'reverse', 'case_sensitive', 'attribute'], [], function sortFilter(arr, reversed, caseSens, attr) {
+		exports.sum = sum;
+		exports.sort = r.makeMacro(['value', 'reverse', 'case_sensitive', 'attribute'], [], function sortFilter(arr, reversed, caseSens, attr) {
 		  var _this = this;
 		  // Copy it
 		  var array = lib.map(arr, function (v) {
@@ -6001,7 +6001,7 @@ var GovcyFrontendRendererBrowser = (function () {
 		function string(obj) {
 		  return r.copySafeness(obj, obj);
 		}
-		exports$1.string = string;
+		exports.string = string;
 		function striptags(input, preserveLinebreaks) {
 		  input = normalize(input, '');
 		  var tags = /<\/?([a-z][a-z0-9]*)\b[^>]*>|<!--[\s\S]*?-->/gi;
@@ -6017,7 +6017,7 @@ var GovcyFrontendRendererBrowser = (function () {
 		  }
 		  return r.copySafeness(input, res);
 		}
-		exports$1.striptags = striptags;
+		exports.striptags = striptags;
 		function title(str) {
 		  str = normalize(str, '');
 		  var words = str.split(' ').map(function (word) {
@@ -6025,11 +6025,11 @@ var GovcyFrontendRendererBrowser = (function () {
 		  });
 		  return r.copySafeness(str, words.join(' '));
 		}
-		exports$1.title = title;
+		exports.title = title;
 		function trim(str) {
 		  return r.copySafeness(str, str.replace(/^\s*|\s*$/g, ''));
 		}
-		exports$1.trim = trim;
+		exports.trim = trim;
 		function truncate(input, length, killwords, end) {
 		  var orig = input;
 		  input = normalize(input, '');
@@ -6049,12 +6049,12 @@ var GovcyFrontendRendererBrowser = (function () {
 		  input += end !== undefined && end !== null ? end : '...';
 		  return r.copySafeness(orig, input);
 		}
-		exports$1.truncate = truncate;
+		exports.truncate = truncate;
 		function upper(str) {
 		  str = normalize(str, '');
 		  return str.toUpperCase();
 		}
-		exports$1.upper = upper;
+		exports.upper = upper;
 		function urlencode(obj) {
 		  var enc = encodeURIComponent;
 		  if (lib.isString(obj)) {
@@ -6068,7 +6068,7 @@ var GovcyFrontendRendererBrowser = (function () {
 		    }).join('&');
 		  }
 		}
-		exports$1.urlencode = urlencode;
+		exports.urlencode = urlencode;
 
 		// For the jinja regexp, see
 		// https://github.com/mitsuhiko/jinja2/blob/f15b814dcba6aa12bc74d1f7d0c881d55f7126be/jinja2/utils.py#L20-L23
@@ -6115,18 +6115,18 @@ var GovcyFrontendRendererBrowser = (function () {
 		  });
 		  return words.join('');
 		}
-		exports$1.urlize = urlize;
+		exports.urlize = urlize;
 		function wordcount(str) {
 		  str = normalize(str, '');
 		  var words = str ? str.match(/\w+/g) : null;
 		  return words ? words.length : null;
 		}
-		exports$1.wordcount = wordcount;
+		exports.wordcount = wordcount;
 		function float(val, def) {
 		  var res = parseFloat(val);
 		  return isNaN(res) ? def : res;
 		}
-		exports$1.float = float;
+		exports.float = float;
 		var intFilter = r.makeMacro(['value', 'default', 'base'], [], function doInt(value, defaultValue, base) {
 		  if (base === void 0) {
 		    base = 10;
@@ -6134,15 +6134,15 @@ var GovcyFrontendRendererBrowser = (function () {
 		  var res = parseInt(value, base);
 		  return isNaN(res) ? defaultValue : res;
 		});
-		exports$1.int = intFilter;
+		exports.int = intFilter;
 
 		// Aliases
-		exports$1.d = exports$1.default;
-		exports$1.e = exports$1.escape;
+		exports.d = exports.default;
+		exports.e = exports.escape;
 
 		/***/ }),
 		/* 19 */
-		/***/ (function(module, exports$1, __webpack_require__) {
+		/***/ (function(module, exports, __webpack_require__) {
 
 
 		function _inheritsLoose(subClass, superClass) { subClass.prototype = Object.create(superClass.prototype); subClass.prototype.constructor = subClass; _setPrototypeOf(subClass, superClass); }
@@ -6177,7 +6177,7 @@ var GovcyFrontendRendererBrowser = (function () {
 
 		/***/ }),
 		/* 20 */
-		/***/ (function(module, exports$1, __webpack_require__) {
+		/***/ (function(module, exports, __webpack_require__) {
 
 
 		var SafeString = __webpack_require__(2).SafeString;
@@ -6190,7 +6190,7 @@ var GovcyFrontendRendererBrowser = (function () {
 		function callable(value) {
 		  return typeof value === 'function';
 		}
-		exports$1.callable = callable;
+		exports.callable = callable;
 
 		/**
 		 * Returns `true` if the object is strictly not `undefined`.
@@ -6200,7 +6200,7 @@ var GovcyFrontendRendererBrowser = (function () {
 		function defined(value) {
 		  return value !== undefined;
 		}
-		exports$1.defined = defined;
+		exports.defined = defined;
 
 		/**
 		 * Returns `true` if the operand (one) is divisble by the test's argument
@@ -6212,7 +6212,7 @@ var GovcyFrontendRendererBrowser = (function () {
 		function divisibleby(one, two) {
 		  return one % two === 0;
 		}
-		exports$1.divisibleby = divisibleby;
+		exports.divisibleby = divisibleby;
 
 		/**
 		 * Returns true if the string has been escaped (i.e., is a SafeString).
@@ -6222,7 +6222,7 @@ var GovcyFrontendRendererBrowser = (function () {
 		function escaped(value) {
 		  return value instanceof SafeString;
 		}
-		exports$1.escaped = escaped;
+		exports.escaped = escaped;
 
 		/**
 		 * Returns `true` if the arguments are strictly equal.
@@ -6232,11 +6232,11 @@ var GovcyFrontendRendererBrowser = (function () {
 		function equalto(one, two) {
 		  return one === two;
 		}
-		exports$1.equalto = equalto;
+		exports.equalto = equalto;
 
 		// Aliases
-		exports$1.eq = exports$1.equalto;
-		exports$1.sameas = exports$1.equalto;
+		exports.eq = exports.equalto;
+		exports.sameas = exports.equalto;
 
 		/**
 		 * Returns `true` if the value is evenly divisible by 2.
@@ -6246,7 +6246,7 @@ var GovcyFrontendRendererBrowser = (function () {
 		function even(value) {
 		  return value % 2 === 0;
 		}
-		exports$1.even = even;
+		exports.even = even;
 
 		/**
 		 * Returns `true` if the value is falsy - if I recall correctly, '', 0, false,
@@ -6259,7 +6259,7 @@ var GovcyFrontendRendererBrowser = (function () {
 		function falsy(value) {
 		  return !value;
 		}
-		exports$1.falsy = falsy;
+		exports.falsy = falsy;
 
 		/**
 		 * Returns `true` if the operand (one) is greater or equal to the test's
@@ -6271,7 +6271,7 @@ var GovcyFrontendRendererBrowser = (function () {
 		function ge(one, two) {
 		  return one >= two;
 		}
-		exports$1.ge = ge;
+		exports.ge = ge;
 
 		/**
 		 * Returns `true` if the operand (one) is greater than the test's argument
@@ -6283,10 +6283,10 @@ var GovcyFrontendRendererBrowser = (function () {
 		function greaterthan(one, two) {
 		  return one > two;
 		}
-		exports$1.greaterthan = greaterthan;
+		exports.greaterthan = greaterthan;
 
 		// alias
-		exports$1.gt = exports$1.greaterthan;
+		exports.gt = exports.greaterthan;
 
 		/**
 		 * Returns `true` if the operand (one) is less than or equal to the test's
@@ -6298,7 +6298,7 @@ var GovcyFrontendRendererBrowser = (function () {
 		function le(one, two) {
 		  return one <= two;
 		}
-		exports$1.le = le;
+		exports.le = le;
 
 		/**
 		 * Returns `true` if the operand (one) is less than the test's passed argument
@@ -6310,10 +6310,10 @@ var GovcyFrontendRendererBrowser = (function () {
 		function lessthan(one, two) {
 		  return one < two;
 		}
-		exports$1.lessthan = lessthan;
+		exports.lessthan = lessthan;
 
 		// alias
-		exports$1.lt = exports$1.lessthan;
+		exports.lt = exports.lessthan;
 
 		/**
 		 * Returns `true` if the string is lowercased.
@@ -6323,7 +6323,7 @@ var GovcyFrontendRendererBrowser = (function () {
 		function lower(value) {
 		  return value.toLowerCase() === value;
 		}
-		exports$1.lower = lower;
+		exports.lower = lower;
 
 		/**
 		 * Returns `true` if the operand (one) is less than or equal to the test's
@@ -6335,7 +6335,7 @@ var GovcyFrontendRendererBrowser = (function () {
 		function ne(one, two) {
 		  return one !== two;
 		}
-		exports$1.ne = ne;
+		exports.ne = ne;
 
 		/**
 		 * Returns true if the value is strictly equal to `null`.
@@ -6345,7 +6345,7 @@ var GovcyFrontendRendererBrowser = (function () {
 		function nullTest(value) {
 		  return value === null;
 		}
-		exports$1.null = nullTest;
+		exports.null = nullTest;
 
 		/**
 		 * Returns true if value is a number.
@@ -6355,7 +6355,7 @@ var GovcyFrontendRendererBrowser = (function () {
 		function number(value) {
 		  return typeof value === 'number';
 		}
-		exports$1.number = number;
+		exports.number = number;
 
 		/**
 		 * Returns `true` if the value is *not* evenly divisible by 2.
@@ -6365,7 +6365,7 @@ var GovcyFrontendRendererBrowser = (function () {
 		function odd(value) {
 		  return value % 2 === 1;
 		}
-		exports$1.odd = odd;
+		exports.odd = odd;
 
 		/**
 		 * Returns `true` if the value is a string, `false` if not.
@@ -6375,7 +6375,7 @@ var GovcyFrontendRendererBrowser = (function () {
 		function string(value) {
 		  return typeof value === 'string';
 		}
-		exports$1.string = string;
+		exports.string = string;
 
 		/**
 		 * Returns `true` if the value is not in the list of things considered falsy:
@@ -6386,7 +6386,7 @@ var GovcyFrontendRendererBrowser = (function () {
 		function truthy(value) {
 		  return !!value;
 		}
-		exports$1.truthy = truthy;
+		exports.truthy = truthy;
 
 		/**
 		 * Returns `true` if the value is undefined.
@@ -6396,7 +6396,7 @@ var GovcyFrontendRendererBrowser = (function () {
 		function undefinedTest(value) {
 		  return value === undefined;
 		}
-		exports$1.undefined = undefinedTest;
+		exports.undefined = undefinedTest;
 
 		/**
 		 * Returns `true` if the string is uppercased.
@@ -6406,7 +6406,7 @@ var GovcyFrontendRendererBrowser = (function () {
 		function upper(value) {
 		  return value.toUpperCase() === value;
 		}
-		exports$1.upper = upper;
+		exports.upper = upper;
 
 		/**
 		 * If ES6 features are available, returns `true` if the value implements the
@@ -6425,7 +6425,7 @@ var GovcyFrontendRendererBrowser = (function () {
 		    return Array.isArray(value) || typeof value === 'string';
 		  }
 		}
-		exports$1.iterable = iterable;
+		exports.iterable = iterable;
 
 		/**
 		 * If ES6 features are available, returns `true` if the value is an object hash
@@ -6442,11 +6442,11 @@ var GovcyFrontendRendererBrowser = (function () {
 		    return bool;
 		  }
 		}
-		exports$1.mapping = mapping;
+		exports.mapping = mapping;
 
 		/***/ }),
 		/* 21 */
-		/***/ (function(module, exports$1, __webpack_require__) {
+		/***/ (function(module, exports, __webpack_require__) {
 
 
 		function _cycler(items) {
@@ -6515,7 +6515,7 @@ var GovcyFrontendRendererBrowser = (function () {
 
 		/***/ }),
 		/* 22 */
-		/***/ (function(module, exports$1, __webpack_require__) {
+		/***/ (function(module, exports, __webpack_require__) {
 
 		var path = __webpack_require__(4);
 		module.exports = function express(env, app) {
@@ -6541,7 +6541,7 @@ var GovcyFrontendRendererBrowser = (function () {
 
 		/***/ }),
 		/* 23 */
-		/***/ (function(module, exports$1, __webpack_require__) {
+		/***/ (function(module, exports, __webpack_require__) {
 
 
 		var fs = __webpack_require__(4);
@@ -6653,7 +6653,7 @@ var GovcyFrontendRendererBrowser = (function () {
 
 		/***/ }),
 		/* 24 */
-		/***/ (function(module, exports$1, __webpack_require__) {
+		/***/ (function(module, exports, __webpack_require__) {
 
 
 		function precompileGlobal(templates, opts) {
@@ -6674,7 +6674,7 @@ var GovcyFrontendRendererBrowser = (function () {
 
 		/***/ }),
 		/* 25 */
-		/***/ (function(module, exports$1, __webpack_require__) {
+		/***/ (function(module, exports, __webpack_require__) {
 
 		function installCompat() {
 
@@ -15616,7 +15616,7 @@ var GovcyFrontendRendererBrowser = (function () {
 	  // start + left delimiter length to avoid beginning {
 	  // breaks when } is found or end of string
 	  for (let i = start + options.leftDelimiter.length; i < str.length; i++) {
-	    if (str.slice(i, i + options.rightDelimiter.length) === options.rightDelimiter) {
+	    if (!valueInsideQuotes && str.slice(i, i + options.rightDelimiter.length) === options.rightDelimiter) {
 	      if (key !== '') { attrs.push([key, value]); }
 	      break;
 	    }
@@ -15648,11 +15648,11 @@ var GovcyFrontendRendererBrowser = (function () {
 	    }
 
 	    // {value="inside quotes"}
-	    if (char_ === '"' && value === '' && !valueInsideQuotes) {
+	    if (isUnescapedDoubleQuote(str, i) && value === '' && !valueInsideQuotes) {
 	      valueInsideQuotes = true;
 	      continue;
 	    }
-	    if (char_ === '"' && valueInsideQuotes) {
+	    if (isUnescapedDoubleQuote(str, i) && valueInsideQuotes) {
 	      valueInsideQuotes = false;
 	      continue;
 	    }
@@ -15683,12 +15683,25 @@ var GovcyFrontendRendererBrowser = (function () {
 	    value += char_;
 	  }
 
-	  if (options.allowedAttributes && options.allowedAttributes.length) {
-	    const allowedAttributes = options.allowedAttributes;
+	  const needsFilterAttributes = options.allowedAttributes && options.allowedAttributes.length;
+	  const needsFilterAttributeValues = options.allowedAttributeValues && options.allowedAttributeValues.length;
 
+	  if (needsFilterAttributes || needsFilterAttributeValues) {
+	    const allowedAttributes = options.allowedAttributes;
+	    const allowedAttributeValues = options.allowedAttributeValues;
 	    return attrs.filter(function (attrPair) {
 	      const attr = attrPair[0];
-
+	      const attrValue = attrPair[1];
+	      let attrPassed = !needsFilterAttributes;
+	      let attrValuePassed = !needsFilterAttributeValues;
+	      /**
+	       * @param {AllowedAttribute} allowedAttributeValue
+	       */
+	      function isAllowedAttributeValue (allowedAttributeValue) {
+	        return (attrValue === allowedAttributeValue
+	          || (allowedAttributeValue instanceof RegExp && allowedAttributeValue.test(attrValue))
+	        );
+	      }
 	      /**
 	       * @param {AllowedAttribute} allowedAttribute
 	       */
@@ -15697,13 +15710,16 @@ var GovcyFrontendRendererBrowser = (function () {
 	          || (allowedAttribute instanceof RegExp && allowedAttribute.test(attr))
 	        );
 	      }
-
-	      return allowedAttributes.some(isAllowedAttribute);
+	      if (needsFilterAttributes) {
+	        attrPassed = allowedAttributes.some(isAllowedAttribute);
+	      }
+	      if (needsFilterAttributeValues) {
+	        attrValuePassed = allowedAttributeValues.some(isAllowedAttributeValue);
+	      }
+	      return attrPassed && attrValuePassed;
 	    });
-
 	  }
 	  return attrs;
-
 	};
 
 	/**
@@ -15720,7 +15736,7 @@ var GovcyFrontendRendererBrowser = (function () {
 	    } else if (key === 'css-module') {
 	      token.attrJoin('css-module', attrs[j][1]);
 	    } else {
-	      token.attrPush(attrs[j]);
+	      token.attrSet(key, attrs[j][1]);
 	    }
 	  }
 	  return token;
@@ -15772,7 +15788,7 @@ var GovcyFrontendRendererBrowser = (function () {
 	      // first char should be {, } found in char 2 or more
 	      slice = str.slice(0, options.leftDelimiter.length);
 	      start = slice === options.leftDelimiter ? 0 : -1;
-	      end = start === -1 ? -1 : str.indexOf(options.rightDelimiter, rightDelimiterMinimumShift);
+	      end = start === -1 ? -1 : findRightDelimiter(str, rightDelimiterMinimumShift, options);
 	      // check if next character is not one of the delimiters
 	      nextChar = str.charAt(end + options.rightDelimiter.length);
 	      if (nextChar && options.rightDelimiter.indexOf(nextChar) !== -1) {
@@ -15782,8 +15798,8 @@ var GovcyFrontendRendererBrowser = (function () {
 
 	    case 'end':
 	      // last char should be }
-	      start = str.lastIndexOf(options.leftDelimiter);
-	      end = start === -1 ? -1 : str.indexOf(options.rightDelimiter, start + rightDelimiterMinimumShift);
+	      start = findLeftDelimiter(str, options);
+	      end = start === -1 ? -1 : findRightDelimiter(str, start + rightDelimiterMinimumShift, options);
 	      end = end === str.length - options.rightDelimiter.length ? end : -1;
 	      break;
 
@@ -15809,15 +15825,18 @@ var GovcyFrontendRendererBrowser = (function () {
 	 * @param {Options} options
 	 */
 	utils$1.removeDelimiter = function (str, options) {
-	  const start = escapeRegExp(options.leftDelimiter);
-	  const end = escapeRegExp(options.rightDelimiter);
+	  const start = findLeftDelimiter(str, options);
+	  if (start === -1) {
+	    return str;
+	  }
 
-	  const curly = new RegExp(
-	    '[ \\n]?' + start + '[^' + start + end + ']+' + end + '$'
-	  );
-	  const pos = str.search(curly);
+	  const end = findRightDelimiter(str, start + options.leftDelimiter.length, options);
+	  if (end !== str.length - options.rightDelimiter.length) {
+	    return str;
+	  }
 
-	  return pos !== -1 ? str.slice(0, pos) : str;
+	  const prefix = str.slice(0, start);
+	  return /[ \n]$/.test(prefix) ? prefix.slice(0, -1) : prefix;
 	};
 
 	/**
@@ -15891,6 +15910,67 @@ var GovcyFrontendRendererBrowser = (function () {
 	};
 
 	/**
+	 * Find right delimiter index outside quoted values.
+	 * @param {string} str
+	 * @param {number} start
+	 * @param {Options} options
+	 * @returns {number}
+	 */
+	function findRightDelimiter (str, start, options) {
+	  let valueInsideQuotes = false;
+	  for (let i = start; i < str.length; i++) {
+	    if (isUnescapedDoubleQuote(str, i)) {
+	      valueInsideQuotes = !valueInsideQuotes;
+	      continue;
+	    }
+	    if (!valueInsideQuotes &&
+	      str.slice(i, i + options.rightDelimiter.length) === options.rightDelimiter) {
+	      return i;
+	    }
+	  }
+	  return -1;
+	}
+
+	/**
+	 * Find last left delimiter index outside quoted values.
+	 * @param {string} str
+	 * @param {Options} options
+	 * @returns {number}
+	 */
+	function findLeftDelimiter (str, options) {
+	  let start = -1;
+	  let valueInsideQuotes = false;
+	  for (let i = 0; i < str.length; i++) {
+	    if (isUnescapedDoubleQuote(str, i)) {
+	      valueInsideQuotes = !valueInsideQuotes;
+	      continue;
+	    }
+	    if (!valueInsideQuotes &&
+	      str.slice(i, i + options.leftDelimiter.length) === options.leftDelimiter) {
+	      start = i;
+	    }
+	  }
+	  return start;
+	}
+	utils$1.findLeftDelimiter = findLeftDelimiter;
+
+	/**
+	 * @param {string} str
+	 * @param {number} i
+	 * @returns {boolean}
+	 */
+	function isUnescapedDoubleQuote (str, i) {
+	  if (str.charAt(i) !== '"') {
+	    return false;
+	  }
+	  let slashCount = 0;
+	  for (let n = i - 1; n >= 0 && str.charAt(n) === '\\'; n--) {
+	    slashCount++;
+	  }
+	  return slashCount % 2 === 0;
+	}
+
+	/**
 	 * If a pattern matches the token stream,
 	 * then run transform.
 	 */
@@ -15924,7 +16004,7 @@ var GovcyFrontendRendererBrowser = (function () {
 	      ],
 	      transform: (tokens, i) => {
 	        const token = tokens[i];
-	        const start = token.info.lastIndexOf(options.leftDelimiter);
+	        const start = utils.findLeftDelimiter(token.info, options);
 	        const attrs = utils.getAttrs(token.info, start, options);
 	        utils.addAttrs(attrs, token);
 	        token.info = utils.removeDelimiter(token.info, options);
@@ -16063,7 +16143,7 @@ var GovcyFrontendRendererBrowser = (function () {
 	        let idx = i - 2;
 	        while (idx > 0 && 'tbody_open' !== tokens[--idx].type);
 
-	        const calc = tokens[idx].meta.colsnum >> 0;
+	        const calc = (tokens[idx].meta && tokens[idx].meta.colsnum) >> 0;
 	        if (calc < 2) { return; }
 
 	        const level = tokens[i].level + 2;
@@ -16273,9 +16353,9 @@ var GovcyFrontendRendererBrowser = (function () {
 	      transform: (tokens, i, j) => {
 	        const token = tokens[i].children[j];
 	        const content = token.content;
-	        const attrs = utils.getAttrs(content, content.lastIndexOf(options.leftDelimiter), options);
+	        const attrs = utils.getAttrs(content, utils.findLeftDelimiter(content, options), options);
 	        utils.addAttrs(attrs, tokens[i - 2]);
-	        const trimmed = content.slice(0, content.lastIndexOf(options.leftDelimiter));
+	        const trimmed = content.slice(0, utils.findLeftDelimiter(content, options));
 	        token.content = last$1(trimmed) !== ' ' ?
 	          trimmed : trimmed.slice(0, -1);
 	      }
@@ -16350,33 +16430,31 @@ var GovcyFrontendRendererBrowser = (function () {
 	    }, {
 	      /**
 	       * end of {.block}
+	       *
+	       * Also handles the case where a navigation plugin (e.g. heading anchors)
+	       * adds non-text tokens after the heading text before curly_attributes runs.
+	       * In that case the last meaningful text child (skipping trailing whitespace-only
+	       * text tokens and balanced inline-tag sequences such as link_open/link_close)
+	       * is used instead of the absolute last child.
 	       */
 	      name: 'end of block',
 	      tests: [
 	        {
 	          shift: 0,
 	          type: 'inline',
-	          children: [
-	            {
-	              position: -1,
-	              content: utils.hasDelimiters('end', options),
-	              type: (t) => t !== 'code_inline' && t !== 'math_inline'
-	            }
-	          ]
+	          children: (arr) => endOfBlockSearch(arr, options) !== null
 	        }
 	      ],
-	      /**
-	       * @param {!number} j
-	       */
-	      transform: (tokens, i, j) => {
-	        const token = tokens[i].children[j];
+	      transform: (tokens, i) => {
+	        const token = endOfBlockSearch(tokens[i].children, options);
+	        if (!token) { return; }
 	        const content = token.content;
-	        const attrs = utils.getAttrs(content, content.lastIndexOf(options.leftDelimiter), options);
+	        const attrs = utils.getAttrs(content, utils.findLeftDelimiter(content, options), options);
 	        let ii = i + 1;
 	        do if (tokens[ii] && tokens[ii].nesting === -1) { break; } while (ii++ < tokens.length);
 	        const openingToken = utils.getMatchingOpeningToken(tokens, ii);
 	        utils.addAttrs(attrs, openingToken);
-	        const trimmed = content.slice(0, content.lastIndexOf(options.leftDelimiter));
+	        const trimmed = content.slice(0, utils.findLeftDelimiter(content, options));
 	        token.content = last$1(trimmed) !== ' ' ?
 	          trimmed : trimmed.slice(0, -1);
 	      }
@@ -16387,6 +16465,65 @@ var GovcyFrontendRendererBrowser = (function () {
 	// get last element of array or string
 	function last$1(arr) {
 	  return arr.slice(-1)[0];
+	}
+
+	/**
+	 * Search backward through inline children for the last non-whitespace text
+	 * child that has attrs at its end (e.g. `{#id}`), skipping over:
+	 *   - balanced inline-tag sequences at the top level (nesting +1/-1 pairs,
+	 *     such as a navigation anchor link_open … link_close appended by a
+	 *     heading-anchor plugin), and
+	 *   - whitespace-only text tokens (e.g. the space injected before a permalink).
+	 *
+	 * Returns the matching token, or null if none found.
+	 *
+	 * @param {import('.').Token[]} arr  Children of the inline token.
+	 * @param {import('.').Options} options
+	 * @returns {import('.').Token|null}
+	 */
+	function endOfBlockSearch(arr, options) {
+	  // `depth` tracks how many levels deep we are in nested inline structures
+	  // when traversing backward.  depth=0 means we are at the top level of the
+	  // inline token's children; depth>0 means we are inside a nested structure
+	  // (e.g. inside an em or strong that comes after the text we care about).
+	  let depth = 0;
+	  for (let k = arr.length - 1; k >= 0; k--) {
+	    const child = arr[k];
+	    if (child.type === 'code_inline' || child.type === 'math_inline') {
+	      return null;
+	    }
+	    if (child.nesting === -1) {
+	      // Closing inline tag: we're entering a nested structure going backward.
+	      depth++;
+	      continue;
+	    }
+	    if (child.nesting === 1) {
+	      // Opening inline tag: we're exiting a nested structure going backward.
+	      depth--;
+	      if (depth < 0) {
+	        // Unmatched opening tag – stop searching.
+	        return null;
+	      }
+	      continue;
+	    }
+	    // nesting === 0 (text, html_inline, softbreak, etc.)
+	    if (depth > 0) {
+	      // Inside a nested structure: skip.
+	      continue;
+	    }
+	    // Top-level token (depth === 0).
+	    if (child.type !== 'text') {
+	      // Non-text self-closing token at top level (e.g. html_inline "#"): skip.
+	      continue;
+	    }
+	    if (child.content.trim() === '') {
+	      // Whitespace-only text (e.g. the space before a permalink): skip.
+	      continue;
+	    }
+	    // Found the last meaningful text child – check for attrs.
+	    return utils.hasDelimiters('end', options)(child.content) ? child : null;
+	  }
+	  return null;
 	}
 
 	/**
@@ -16420,6 +16557,7 @@ var GovcyFrontendRendererBrowser = (function () {
 	 * @property {!string} leftDelimiter left delimiter, default is `{`(left curly bracket)
 	 * @property {!string} rightDelimiter right delimiter, default is `}`(right curly bracket)
 	 * @property {AllowedAttribute[]} allowedAttributes empty means no limit
+	 * @property {AllowedAttribute[]} allowedAttributeValues empty means no limit
 	 *
 	 * @typedef {string|RegExp} AllowedAttribute rule of allowed attribute
 	 *
@@ -16460,7 +16598,8 @@ var GovcyFrontendRendererBrowser = (function () {
 	const defaultOptions = {
 	  leftDelimiter: '{',
 	  rightDelimiter: '}',
-	  allowedAttributes: []
+	  allowedAttributes: [],
+	  allowedAttributeValues: []
 	};
 
 	/**
@@ -16489,10 +16628,16 @@ var GovcyFrontendRendererBrowser = (function () {
 	          return res.match;
 	        });
 	        if (match) {
-	          pattern.transform(tokens, i, j);
-	          if (pattern.name === 'inline attributes' || pattern.name === 'inline nesting 0') {
-	            // retry, may be several inline attributes
-	            p--;
+	          try {
+	            pattern.transform(tokens, i, j);
+	            if (pattern.name === 'inline attributes' || pattern.name === 'inline nesting 0') {
+	              // retry, may be several inline attributes
+	              p--;
+	            }
+	          } catch (error) {
+	            // eslint-disable-next-line no-console
+	            console.error(`markdown-it-attrs: Error in pattern '${pattern.name}': ${error.message}`);
+	            console.error(error.stack);
 	          }
 	        }
 	      }

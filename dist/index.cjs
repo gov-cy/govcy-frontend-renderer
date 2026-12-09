@@ -1066,7 +1066,7 @@ var lexer$2 = {
 function _defineProperties$1(target, props) { for (var i = 0; i < props.length; i++) { var descriptor = props[i]; descriptor.enumerable = descriptor.enumerable || false; descriptor.configurable = true; if ("value" in descriptor) descriptor.writable = true; Object.defineProperty(target, _toPropertyKey$1(descriptor.key), descriptor); } }
 function _createClass$1(Constructor, protoProps, staticProps) { if (protoProps) _defineProperties$1(Constructor.prototype, protoProps); Object.defineProperty(Constructor, "prototype", { writable: false }); return Constructor; }
 function _toPropertyKey$1(arg) { var key = _toPrimitive$1(arg, "string"); return typeof key === "symbol" ? key : String(key); }
-function _toPrimitive$1(input, hint) { if (typeof input !== "object" || input === null) return input; var prim = input[Symbol.toPrimitive]; if (prim !== undefined) { var res = prim.call(input, hint); if (typeof res !== "object") return res; throw new TypeError("@@toPrimitive must return a primitive value."); } return (String )(input); }
+function _toPrimitive$1(input, hint) { if (typeof input !== "object" || input === null) return input; var prim = input[Symbol.toPrimitive]; if (prim !== undefined) { var res = prim.call(input, hint); if (typeof res !== "object") return res; throw new TypeError("@@toPrimitive must return a primitive value."); } return (hint === "string" ? String : Number)(input); }
 function _inheritsLoose$7(subClass, superClass) { subClass.prototype = Object.create(superClass.prototype); subClass.prototype.constructor = subClass; _setPrototypeOf$7(subClass, superClass); }
 function _setPrototypeOf$7(o, p) { _setPrototypeOf$7 = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function _setPrototypeOf(o, p) { o.__proto__ = p; return o; }; return _setPrototypeOf$7(o, p); }
 var EventEmitter = require$$0$1;
@@ -1164,7 +1164,7 @@ var object = {
 function _defineProperties(target, props) { for (var i = 0; i < props.length; i++) { var descriptor = props[i]; descriptor.enumerable = descriptor.enumerable || false; descriptor.configurable = true; if ("value" in descriptor) descriptor.writable = true; Object.defineProperty(target, _toPropertyKey(descriptor.key), descriptor); } }
 function _createClass(Constructor, protoProps, staticProps) { if (protoProps) _defineProperties(Constructor.prototype, protoProps); Object.defineProperty(Constructor, "prototype", { writable: false }); return Constructor; }
 function _toPropertyKey(arg) { var key = _toPrimitive(arg, "string"); return typeof key === "symbol" ? key : String(key); }
-function _toPrimitive(input, hint) { if (typeof input !== "object" || input === null) return input; var prim = input[Symbol.toPrimitive]; if (prim !== undefined) { var res = prim.call(input, hint); if (typeof res !== "object") return res; throw new TypeError("@@toPrimitive must return a primitive value."); } return (String )(input); }
+function _toPrimitive(input, hint) { if (typeof input !== "object" || input === null) return input; var prim = input[Symbol.toPrimitive]; if (prim !== undefined) { var res = prim.call(input, hint); if (typeof res !== "object") return res; throw new TypeError("@@toPrimitive must return a primitive value."); } return (hint === "string" ? String : Number)(input); }
 function _inheritsLoose$6(subClass, superClass) { subClass.prototype = Object.create(superClass.prototype); subClass.prototype.constructor = subClass; _setPrototypeOf$6(subClass, superClass); }
 function _setPrototypeOf$6(o, p) { _setPrototypeOf$6 = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function _setPrototypeOf(o, p) { o.__proto__ = p; return o; }; return _setPrototypeOf$6(o, p); }
 var _require$6 = object,
@@ -4803,7 +4803,7 @@ var loaders$1 = nodeLoaders;
 
 var tests$1 = {};
 
-(function (exports$1) {
+(function (exports) {
 
 	var SafeString = runtime$1.SafeString;
 
@@ -4815,7 +4815,7 @@ var tests$1 = {};
 	function callable(value) {
 	  return typeof value === 'function';
 	}
-	exports$1.callable = callable;
+	exports.callable = callable;
 
 	/**
 	 * Returns `true` if the object is strictly not `undefined`.
@@ -4825,7 +4825,7 @@ var tests$1 = {};
 	function defined(value) {
 	  return value !== undefined;
 	}
-	exports$1.defined = defined;
+	exports.defined = defined;
 
 	/**
 	 * Returns `true` if the operand (one) is divisble by the test's argument
@@ -4837,7 +4837,7 @@ var tests$1 = {};
 	function divisibleby(one, two) {
 	  return one % two === 0;
 	}
-	exports$1.divisibleby = divisibleby;
+	exports.divisibleby = divisibleby;
 
 	/**
 	 * Returns true if the string has been escaped (i.e., is a SafeString).
@@ -4847,7 +4847,7 @@ var tests$1 = {};
 	function escaped(value) {
 	  return value instanceof SafeString;
 	}
-	exports$1.escaped = escaped;
+	exports.escaped = escaped;
 
 	/**
 	 * Returns `true` if the arguments are strictly equal.
@@ -4857,11 +4857,11 @@ var tests$1 = {};
 	function equalto(one, two) {
 	  return one === two;
 	}
-	exports$1.equalto = equalto;
+	exports.equalto = equalto;
 
 	// Aliases
-	exports$1.eq = exports$1.equalto;
-	exports$1.sameas = exports$1.equalto;
+	exports.eq = exports.equalto;
+	exports.sameas = exports.equalto;
 
 	/**
 	 * Returns `true` if the value is evenly divisible by 2.
@@ -4871,7 +4871,7 @@ var tests$1 = {};
 	function even(value) {
 	  return value % 2 === 0;
 	}
-	exports$1.even = even;
+	exports.even = even;
 
 	/**
 	 * Returns `true` if the value is falsy - if I recall correctly, '', 0, false,
@@ -4884,7 +4884,7 @@ var tests$1 = {};
 	function falsy(value) {
 	  return !value;
 	}
-	exports$1.falsy = falsy;
+	exports.falsy = falsy;
 
 	/**
 	 * Returns `true` if the operand (one) is greater or equal to the test's
@@ -4896,7 +4896,7 @@ var tests$1 = {};
 	function ge(one, two) {
 	  return one >= two;
 	}
-	exports$1.ge = ge;
+	exports.ge = ge;
 
 	/**
 	 * Returns `true` if the operand (one) is greater than the test's argument
@@ -4908,10 +4908,10 @@ var tests$1 = {};
 	function greaterthan(one, two) {
 	  return one > two;
 	}
-	exports$1.greaterthan = greaterthan;
+	exports.greaterthan = greaterthan;
 
 	// alias
-	exports$1.gt = exports$1.greaterthan;
+	exports.gt = exports.greaterthan;
 
 	/**
 	 * Returns `true` if the operand (one) is less than or equal to the test's
@@ -4923,7 +4923,7 @@ var tests$1 = {};
 	function le(one, two) {
 	  return one <= two;
 	}
-	exports$1.le = le;
+	exports.le = le;
 
 	/**
 	 * Returns `true` if the operand (one) is less than the test's passed argument
@@ -4935,10 +4935,10 @@ var tests$1 = {};
 	function lessthan(one, two) {
 	  return one < two;
 	}
-	exports$1.lessthan = lessthan;
+	exports.lessthan = lessthan;
 
 	// alias
-	exports$1.lt = exports$1.lessthan;
+	exports.lt = exports.lessthan;
 
 	/**
 	 * Returns `true` if the string is lowercased.
@@ -4948,7 +4948,7 @@ var tests$1 = {};
 	function lower(value) {
 	  return value.toLowerCase() === value;
 	}
-	exports$1.lower = lower;
+	exports.lower = lower;
 
 	/**
 	 * Returns `true` if the operand (one) is less than or equal to the test's
@@ -4960,7 +4960,7 @@ var tests$1 = {};
 	function ne(one, two) {
 	  return one !== two;
 	}
-	exports$1.ne = ne;
+	exports.ne = ne;
 
 	/**
 	 * Returns true if the value is strictly equal to `null`.
@@ -4970,7 +4970,7 @@ var tests$1 = {};
 	function nullTest(value) {
 	  return value === null;
 	}
-	exports$1.null = nullTest;
+	exports.null = nullTest;
 
 	/**
 	 * Returns true if value is a number.
@@ -4980,7 +4980,7 @@ var tests$1 = {};
 	function number(value) {
 	  return typeof value === 'number';
 	}
-	exports$1.number = number;
+	exports.number = number;
 
 	/**
 	 * Returns `true` if the value is *not* evenly divisible by 2.
@@ -4990,7 +4990,7 @@ var tests$1 = {};
 	function odd(value) {
 	  return value % 2 === 1;
 	}
-	exports$1.odd = odd;
+	exports.odd = odd;
 
 	/**
 	 * Returns `true` if the value is a string, `false` if not.
@@ -5000,7 +5000,7 @@ var tests$1 = {};
 	function string(value) {
 	  return typeof value === 'string';
 	}
-	exports$1.string = string;
+	exports.string = string;
 
 	/**
 	 * Returns `true` if the value is not in the list of things considered falsy:
@@ -5011,7 +5011,7 @@ var tests$1 = {};
 	function truthy(value) {
 	  return !!value;
 	}
-	exports$1.truthy = truthy;
+	exports.truthy = truthy;
 
 	/**
 	 * Returns `true` if the value is undefined.
@@ -5021,7 +5021,7 @@ var tests$1 = {};
 	function undefinedTest(value) {
 	  return value === undefined;
 	}
-	exports$1.undefined = undefinedTest;
+	exports.undefined = undefinedTest;
 
 	/**
 	 * Returns `true` if the string is uppercased.
@@ -5031,7 +5031,7 @@ var tests$1 = {};
 	function upper(value) {
 	  return value.toUpperCase() === value;
 	}
-	exports$1.upper = upper;
+	exports.upper = upper;
 
 	/**
 	 * If ES6 features are available, returns `true` if the value implements the
@@ -5050,7 +5050,7 @@ var tests$1 = {};
 	    return Array.isArray(value) || typeof value === 'string';
 	  }
 	}
-	exports$1.iterable = iterable;
+	exports.iterable = iterable;
 
 	/**
 	 * If ES6 features are available, returns `true` if the value is an object hash
@@ -5067,7 +5067,7 @@ var tests$1 = {};
 	    return bool;
 	  }
 	}
-	exports$1.mapping = mapping; 
+	exports.mapping = mapping; 
 } (tests$1));
 
 function _cycler(items) {
@@ -14840,7 +14840,7 @@ utils$1.getAttrs = function (str, start, options) {
   // start + left delimiter length to avoid beginning {
   // breaks when } is found or end of string
   for (let i = start + options.leftDelimiter.length; i < str.length; i++) {
-    if (str.slice(i, i + options.rightDelimiter.length) === options.rightDelimiter) {
+    if (!valueInsideQuotes && str.slice(i, i + options.rightDelimiter.length) === options.rightDelimiter) {
       if (key !== '') { attrs.push([key, value]); }
       break;
     }
@@ -14872,11 +14872,11 @@ utils$1.getAttrs = function (str, start, options) {
     }
 
     // {value="inside quotes"}
-    if (char_ === '"' && value === '' && !valueInsideQuotes) {
+    if (isUnescapedDoubleQuote(str, i) && value === '' && !valueInsideQuotes) {
       valueInsideQuotes = true;
       continue;
     }
-    if (char_ === '"' && valueInsideQuotes) {
+    if (isUnescapedDoubleQuote(str, i) && valueInsideQuotes) {
       valueInsideQuotes = false;
       continue;
     }
@@ -14907,12 +14907,25 @@ utils$1.getAttrs = function (str, start, options) {
     value += char_;
   }
 
-  if (options.allowedAttributes && options.allowedAttributes.length) {
-    const allowedAttributes = options.allowedAttributes;
+  const needsFilterAttributes = options.allowedAttributes && options.allowedAttributes.length;
+  const needsFilterAttributeValues = options.allowedAttributeValues && options.allowedAttributeValues.length;
 
+  if (needsFilterAttributes || needsFilterAttributeValues) {
+    const allowedAttributes = options.allowedAttributes;
+    const allowedAttributeValues = options.allowedAttributeValues;
     return attrs.filter(function (attrPair) {
       const attr = attrPair[0];
-
+      const attrValue = attrPair[1];
+      let attrPassed = !needsFilterAttributes;
+      let attrValuePassed = !needsFilterAttributeValues;
+      /**
+       * @param {AllowedAttribute} allowedAttributeValue
+       */
+      function isAllowedAttributeValue (allowedAttributeValue) {
+        return (attrValue === allowedAttributeValue
+          || (allowedAttributeValue instanceof RegExp && allowedAttributeValue.test(attrValue))
+        );
+      }
       /**
        * @param {AllowedAttribute} allowedAttribute
        */
@@ -14921,13 +14934,16 @@ utils$1.getAttrs = function (str, start, options) {
           || (allowedAttribute instanceof RegExp && allowedAttribute.test(attr))
         );
       }
-
-      return allowedAttributes.some(isAllowedAttribute);
+      if (needsFilterAttributes) {
+        attrPassed = allowedAttributes.some(isAllowedAttribute);
+      }
+      if (needsFilterAttributeValues) {
+        attrValuePassed = allowedAttributeValues.some(isAllowedAttributeValue);
+      }
+      return attrPassed && attrValuePassed;
     });
-
   }
   return attrs;
-
 };
 
 /**
@@ -14944,7 +14960,7 @@ utils$1.addAttrs = function (attrs, token) {
     } else if (key === 'css-module') {
       token.attrJoin('css-module', attrs[j][1]);
     } else {
-      token.attrPush(attrs[j]);
+      token.attrSet(key, attrs[j][1]);
     }
   }
   return token;
@@ -14996,7 +15012,7 @@ utils$1.hasDelimiters = function (where, options) {
       // first char should be {, } found in char 2 or more
       slice = str.slice(0, options.leftDelimiter.length);
       start = slice === options.leftDelimiter ? 0 : -1;
-      end = start === -1 ? -1 : str.indexOf(options.rightDelimiter, rightDelimiterMinimumShift);
+      end = start === -1 ? -1 : findRightDelimiter(str, rightDelimiterMinimumShift, options);
       // check if next character is not one of the delimiters
       nextChar = str.charAt(end + options.rightDelimiter.length);
       if (nextChar && options.rightDelimiter.indexOf(nextChar) !== -1) {
@@ -15006,8 +15022,8 @@ utils$1.hasDelimiters = function (where, options) {
 
     case 'end':
       // last char should be }
-      start = str.lastIndexOf(options.leftDelimiter);
-      end = start === -1 ? -1 : str.indexOf(options.rightDelimiter, start + rightDelimiterMinimumShift);
+      start = findLeftDelimiter(str, options);
+      end = start === -1 ? -1 : findRightDelimiter(str, start + rightDelimiterMinimumShift, options);
       end = end === str.length - options.rightDelimiter.length ? end : -1;
       break;
 
@@ -15033,15 +15049,18 @@ utils$1.hasDelimiters = function (where, options) {
  * @param {Options} options
  */
 utils$1.removeDelimiter = function (str, options) {
-  const start = escapeRegExp(options.leftDelimiter);
-  const end = escapeRegExp(options.rightDelimiter);
+  const start = findLeftDelimiter(str, options);
+  if (start === -1) {
+    return str;
+  }
 
-  const curly = new RegExp(
-    '[ \\n]?' + start + '[^' + start + end + ']+' + end + '$'
-  );
-  const pos = str.search(curly);
+  const end = findRightDelimiter(str, start + options.leftDelimiter.length, options);
+  if (end !== str.length - options.rightDelimiter.length) {
+    return str;
+  }
 
-  return pos !== -1 ? str.slice(0, pos) : str;
+  const prefix = str.slice(0, start);
+  return /[ \n]$/.test(prefix) ? prefix.slice(0, -1) : prefix;
 };
 
 /**
@@ -15115,6 +15134,67 @@ utils$1.escapeHtml = function (str) {
 };
 
 /**
+ * Find right delimiter index outside quoted values.
+ * @param {string} str
+ * @param {number} start
+ * @param {Options} options
+ * @returns {number}
+ */
+function findRightDelimiter (str, start, options) {
+  let valueInsideQuotes = false;
+  for (let i = start; i < str.length; i++) {
+    if (isUnescapedDoubleQuote(str, i)) {
+      valueInsideQuotes = !valueInsideQuotes;
+      continue;
+    }
+    if (!valueInsideQuotes &&
+      str.slice(i, i + options.rightDelimiter.length) === options.rightDelimiter) {
+      return i;
+    }
+  }
+  return -1;
+}
+
+/**
+ * Find last left delimiter index outside quoted values.
+ * @param {string} str
+ * @param {Options} options
+ * @returns {number}
+ */
+function findLeftDelimiter (str, options) {
+  let start = -1;
+  let valueInsideQuotes = false;
+  for (let i = 0; i < str.length; i++) {
+    if (isUnescapedDoubleQuote(str, i)) {
+      valueInsideQuotes = !valueInsideQuotes;
+      continue;
+    }
+    if (!valueInsideQuotes &&
+      str.slice(i, i + options.leftDelimiter.length) === options.leftDelimiter) {
+      start = i;
+    }
+  }
+  return start;
+}
+utils$1.findLeftDelimiter = findLeftDelimiter;
+
+/**
+ * @param {string} str
+ * @param {number} i
+ * @returns {boolean}
+ */
+function isUnescapedDoubleQuote (str, i) {
+  if (str.charAt(i) !== '"') {
+    return false;
+  }
+  let slashCount = 0;
+  for (let n = i - 1; n >= 0 && str.charAt(n) === '\\'; n--) {
+    slashCount++;
+  }
+  return slashCount % 2 === 0;
+}
+
+/**
  * If a pattern matches the token stream,
  * then run transform.
  */
@@ -15148,7 +15228,7 @@ var patterns = options => {
       ],
       transform: (tokens, i) => {
         const token = tokens[i];
-        const start = token.info.lastIndexOf(options.leftDelimiter);
+        const start = utils.findLeftDelimiter(token.info, options);
         const attrs = utils.getAttrs(token.info, start, options);
         utils.addAttrs(attrs, token);
         token.info = utils.removeDelimiter(token.info, options);
@@ -15287,7 +15367,7 @@ var patterns = options => {
         let idx = i - 2;
         while (idx > 0 && 'tbody_open' !== tokens[--idx].type);
 
-        const calc = tokens[idx].meta.colsnum >> 0;
+        const calc = (tokens[idx].meta && tokens[idx].meta.colsnum) >> 0;
         if (calc < 2) { return; }
 
         const level = tokens[i].level + 2;
@@ -15497,9 +15577,9 @@ var patterns = options => {
       transform: (tokens, i, j) => {
         const token = tokens[i].children[j];
         const content = token.content;
-        const attrs = utils.getAttrs(content, content.lastIndexOf(options.leftDelimiter), options);
+        const attrs = utils.getAttrs(content, utils.findLeftDelimiter(content, options), options);
         utils.addAttrs(attrs, tokens[i - 2]);
-        const trimmed = content.slice(0, content.lastIndexOf(options.leftDelimiter));
+        const trimmed = content.slice(0, utils.findLeftDelimiter(content, options));
         token.content = last$1(trimmed) !== ' ' ?
           trimmed : trimmed.slice(0, -1);
       }
@@ -15574,33 +15654,31 @@ var patterns = options => {
     }, {
       /**
        * end of {.block}
+       *
+       * Also handles the case where a navigation plugin (e.g. heading anchors)
+       * adds non-text tokens after the heading text before curly_attributes runs.
+       * In that case the last meaningful text child (skipping trailing whitespace-only
+       * text tokens and balanced inline-tag sequences such as link_open/link_close)
+       * is used instead of the absolute last child.
        */
       name: 'end of block',
       tests: [
         {
           shift: 0,
           type: 'inline',
-          children: [
-            {
-              position: -1,
-              content: utils.hasDelimiters('end', options),
-              type: (t) => t !== 'code_inline' && t !== 'math_inline'
-            }
-          ]
+          children: (arr) => endOfBlockSearch(arr, options) !== null
         }
       ],
-      /**
-       * @param {!number} j
-       */
-      transform: (tokens, i, j) => {
-        const token = tokens[i].children[j];
+      transform: (tokens, i) => {
+        const token = endOfBlockSearch(tokens[i].children, options);
+        if (!token) { return; }
         const content = token.content;
-        const attrs = utils.getAttrs(content, content.lastIndexOf(options.leftDelimiter), options);
+        const attrs = utils.getAttrs(content, utils.findLeftDelimiter(content, options), options);
         let ii = i + 1;
         do if (tokens[ii] && tokens[ii].nesting === -1) { break; } while (ii++ < tokens.length);
         const openingToken = utils.getMatchingOpeningToken(tokens, ii);
         utils.addAttrs(attrs, openingToken);
-        const trimmed = content.slice(0, content.lastIndexOf(options.leftDelimiter));
+        const trimmed = content.slice(0, utils.findLeftDelimiter(content, options));
         token.content = last$1(trimmed) !== ' ' ?
           trimmed : trimmed.slice(0, -1);
       }
@@ -15611,6 +15689,65 @@ var patterns = options => {
 // get last element of array or string
 function last$1(arr) {
   return arr.slice(-1)[0];
+}
+
+/**
+ * Search backward through inline children for the last non-whitespace text
+ * child that has attrs at its end (e.g. `{#id}`), skipping over:
+ *   - balanced inline-tag sequences at the top level (nesting +1/-1 pairs,
+ *     such as a navigation anchor link_open … link_close appended by a
+ *     heading-anchor plugin), and
+ *   - whitespace-only text tokens (e.g. the space injected before a permalink).
+ *
+ * Returns the matching token, or null if none found.
+ *
+ * @param {import('.').Token[]} arr  Children of the inline token.
+ * @param {import('.').Options} options
+ * @returns {import('.').Token|null}
+ */
+function endOfBlockSearch(arr, options) {
+  // `depth` tracks how many levels deep we are in nested inline structures
+  // when traversing backward.  depth=0 means we are at the top level of the
+  // inline token's children; depth>0 means we are inside a nested structure
+  // (e.g. inside an em or strong that comes after the text we care about).
+  let depth = 0;
+  for (let k = arr.length - 1; k >= 0; k--) {
+    const child = arr[k];
+    if (child.type === 'code_inline' || child.type === 'math_inline') {
+      return null;
+    }
+    if (child.nesting === -1) {
+      // Closing inline tag: we're entering a nested structure going backward.
+      depth++;
+      continue;
+    }
+    if (child.nesting === 1) {
+      // Opening inline tag: we're exiting a nested structure going backward.
+      depth--;
+      if (depth < 0) {
+        // Unmatched opening tag – stop searching.
+        return null;
+      }
+      continue;
+    }
+    // nesting === 0 (text, html_inline, softbreak, etc.)
+    if (depth > 0) {
+      // Inside a nested structure: skip.
+      continue;
+    }
+    // Top-level token (depth === 0).
+    if (child.type !== 'text') {
+      // Non-text self-closing token at top level (e.g. html_inline "#"): skip.
+      continue;
+    }
+    if (child.content.trim() === '') {
+      // Whitespace-only text (e.g. the space before a permalink): skip.
+      continue;
+    }
+    // Found the last meaningful text child – check for attrs.
+    return utils.hasDelimiters('end', options)(child.content) ? child : null;
+  }
+  return null;
 }
 
 /**
@@ -15644,6 +15781,7 @@ const patternsConfig = patterns;
  * @property {!string} leftDelimiter left delimiter, default is `{`(left curly bracket)
  * @property {!string} rightDelimiter right delimiter, default is `}`(right curly bracket)
  * @property {AllowedAttribute[]} allowedAttributes empty means no limit
+ * @property {AllowedAttribute[]} allowedAttributeValues empty means no limit
  *
  * @typedef {string|RegExp} AllowedAttribute rule of allowed attribute
  *
@@ -15684,7 +15822,8 @@ const patternsConfig = patterns;
 const defaultOptions = {
   leftDelimiter: '{',
   rightDelimiter: '}',
-  allowedAttributes: []
+  allowedAttributes: [],
+  allowedAttributeValues: []
 };
 
 /**
@@ -15713,10 +15852,16 @@ var markdownItAttrs$1 = function attributes(md, options_) {
           return res.match;
         });
         if (match) {
-          pattern.transform(tokens, i, j);
-          if (pattern.name === 'inline attributes' || pattern.name === 'inline nesting 0') {
-            // retry, may be several inline attributes
-            p--;
+          try {
+            pattern.transform(tokens, i, j);
+            if (pattern.name === 'inline attributes' || pattern.name === 'inline nesting 0') {
+              // retry, may be several inline attributes
+              p--;
+            }
+          } catch (error) {
+            // eslint-disable-next-line no-console
+            console.error(`markdown-it-attrs: Error in pattern '${pattern.name}': ${error.message}`);
+            console.error(error.stack);
           }
         }
       }
